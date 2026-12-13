@@ -21,7 +21,7 @@ createdAt, updatedAt, resolvedAt, timeline[]
 - Statuses allowed: open, investigating, resolved, closed
 - New incidents always start as `open`
 - Legal status transitions:
-  - open → investigating
+  - open → investigating 
   - investigating → resolved
   - resolved → closed
   - resolved → investigating (reopen; requires a note)
