@@ -17,10 +17,17 @@ createdAt, updatedAt, resolvedAt, timeline[]
 (timeline entry: message, author, statusChange, createdAt)
 
 ## Rules
-- Severities allowed:
-- Statuses allowed:
+- Severities allowed: SEV1, SEV2, SEV3
+- Statuses allowed: open, investigating, resolved, closed
+- New incidents always start as `open`
 - Legal status transitions:
-- What happens when an incident is resolved:
+  - open → investigating 
+  - investigating → resolved
+  - resolved → closed
+  - resolved → investigating (reopen; requires a note)
+- `closed` is final: no further changes or transitions
+- Moving to `resolved` sets `resolvedAt`; reopening clears it
+- Illegal transitions are rejected with HTTP 409
 
 ## Out of scope
 Auth, real-time updates, notifications
